@@ -145,7 +145,7 @@ class SampleCompatibilityWorkflowTests(unittest.TestCase):
         rows = workflow["jobs"]["candidate"]["strategy"]["matrix"]["include"]
         actual = {(row["os"], row["python"], row["dependencies"]) for row in rows}
         expected = {("ubuntu-latest", version, "latest") for version in ("3.10", "3.11", "3.12", "3.13", "3.14")}
-        expected.update({("ubuntu-latest", "3.10", "minimum"), ("macos-14", "3.14", "latest"),
+        expected.update({("ubuntu-latest", "3.10", "minimum"), ("macos-15", "3.14", "latest"),
                          ("windows-latest", "3.12", "latest")})
         self.assertEqual(actual, expected)
         self.assertEqual(len(rows), 8)
