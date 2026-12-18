@@ -44,10 +44,9 @@
   <main id="main" class="container">
 
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Artifact-backed examples</span>
+  <span class="eyebrow">Reports and images</span>
   <h1 id="page-title">Examples and report reading</h1>
-  <p class="lead">Each example points back to checked-in repository evidence and
-  lists the companion files or fields needed to interpret it.</p>
+  <p class="lead">See what each workflow produces and which files to inspect.</p>
 
 <div class="search-shell" role="search">
   <label for="docs-search">Filter examples, lanes, and expected files</label>
@@ -75,10 +74,10 @@
 </article>
 
 <article class="card lane-card lane-stable" id="example-labeled-first-evaluation"
-  data-search-card data-search-text="First COCO evaluation and release gate stable Generate eight visible labeled images with yolozu demo dataset, strictly validate the inputs, and run COCOeval before trying a portable release qualification pack. Known synthetic predictions check the workflow, not model accuracy. labeled_preview.png labeled_sample_coco.json labeled_sample_qualification/qualification.json labeled_sample_qualification/checksums.json">
+  data-search-card data-search-text="First COCO evaluation and release gate stable Generate eight labeled images, validate the inputs, and run COCOeval. The example also includes a release check. Its synthetic predictions test the workflow. They cannot measure model accuracy. labeled_preview.png labeled_sample_coco.json labeled_sample_qualification/qualification.json labeled_sample_qualification/checksums.json">
   <span class="badge badge-stable">stable</span>
   <h3>First COCO evaluation and release gate</h3>
-  <p>Generate eight visible labeled images with yolozu demo dataset, strictly validate the inputs, and run COCOeval before trying a portable release qualification pack. Known synthetic predictions check the workflow, not model accuracy.</p>
+  <p>Generate eight labeled images, validate the inputs, and run COCOeval. The example also includes a release check. Its synthetic predictions test the workflow. They cannot measure model accuracy.</p>
 
   <h3>Expected companion files or fields</h3>
   <ul class="check-list"><li><code>labeled_preview.png</code></li>
@@ -89,10 +88,10 @@
 </article>
 
 <article class="card lane-card lane-bridge" id="example-external-predictions-bridge"
-  data-search-card data-search-text="External framework prediction artifacts bridge Detectron2, MMDetection, YOLOv8, and YOLOX examples converge on the same wrapped predictions interface contract before scoring. wrapped predictions JSON meta.export_settings adapter/source identity">
+  data-search-card data-search-text="External framework prediction artifacts bridge Convert Detectron2, MMDetection, YOLOv8, or YOLOX outputs to the shared prediction format before scoring. wrapped predictions JSON meta.export_settings adapter/source identity">
   <span class="badge badge-bridge">bridge</span>
   <h3>External framework prediction artifacts</h3>
-  <p>Detectron2, MMDetection, YOLOv8, and YOLOX examples converge on the same wrapped predictions interface contract before scoring.</p>
+  <p>Convert Detectron2, MMDetection, YOLOv8, or YOLOX outputs to the shared prediction format before scoring.</p>
 
   <h3>Expected companion files or fields</h3>
   <ul class="check-list"><li><code>wrapped predictions JSON</code></li>
@@ -102,10 +101,10 @@
 </article>
 
 <article class="card lane-card lane-benchmark" id="example-backend-support-audit"
-  data-search-card data-search-text="Backend support and skip semantics benchmark The generated support matrix records implemented, conditional, and unsupported backend paths without presenting a missing lane as a passing result. benchmark support metadata explicit support status skip or failure reason where applicable">
+  data-search-card data-search-text="Backend support and skipped runs benchmark The support matrix lists implemented, conditional, and unsupported backends. A skipped run has no passing result. benchmark support metadata explicit support status skip or failure reason where applicable">
   <span class="badge badge-benchmark">benchmark</span>
-  <h3>Backend support and skip semantics</h3>
-  <p>The generated support matrix records implemented, conditional, and unsupported backend paths without presenting a missing lane as a passing result.</p>
+  <h3>Backend support and skipped runs</h3>
+  <p>The support matrix lists implemented, conditional, and unsupported backends. A skipped run has no passing result.</p>
 
   <h3>Expected companion files or fields</h3>
   <ul class="check-list"><li><code>benchmark support metadata</code></li>
@@ -115,10 +114,10 @@
 </article>
 
 <article class="card lane-card lane-research" id="example-ttt-before-after"
-  data-search-card data-search-text="TTT Research evidence requirements research The bundled image is a synthetic documentation fixture. It demonstrates the required artifacts and provenance only; it does not establish method efficacy or promote TTT to Stable maturity. baseline_predictions.json method_predictions.json before_after_compare.json TTT log and plan">
+  data-search-card data-search-text="TTT Research evidence requirements research This synthetic documentation fixture shows the files and source records. It does not establish method efficacy. TTT remains a Research feature. baseline_predictions.json method_predictions.json before_after_compare.json TTT log and plan">
   <span class="badge badge-research">research</span>
   <h3>TTT Research evidence requirements</h3>
-  <p>The bundled image is a synthetic documentation fixture. It demonstrates the required artifacts and provenance only; it does not establish method efficacy or promote TTT to Stable maturity.</p>
+  <p>This synthetic documentation fixture shows the files and source records. It does not establish method efficacy. TTT remains a Research feature.</p>
   <img class="example-image" src="assets/examples/ttt-method-results.png" alt="TTT Research evidence requirements" loading="lazy" decoding="async" />
   <h3>Expected companion files or fields</h3>
   <ul class="check-list"><li><code>baseline_predictions.json</code></li>

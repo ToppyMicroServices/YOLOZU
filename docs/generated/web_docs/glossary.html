@@ -44,10 +44,9 @@
   <main id="main" class="container">
 
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Curated from repository SSOT</span>
+  <span class="eyebrow">Reference</span>
   <h1 id="page-title">Glossary</h1>
-  <p class="lead">Terms for the predictions boundary, protocol identity, maturity
-  lanes, and comparison evidence.</p>
+  <p class="lead">Terms used in the evaluation workflow and reports.</p>
 
 <div class="search-shell" role="search">
   <label for="docs-search">Filter glossary terms and definitions</label>
@@ -62,16 +61,16 @@
   <h2 id="terms-title">Core terms</h2>
   <div class="grid two">
 <article class="card" id="term-predictions-interface-contract" data-search-card
-  data-search-text="Predictions interface contract The stable wrapped predictions boundary that lets validation and evaluation stay independent of the training or inference framework.">
+  data-search-text="Predictions interface contract The shared file format used to validate and evaluate predictions from different frameworks.">
   <h3>Predictions interface contract</h3>
-  <p>The stable wrapped predictions boundary that lets validation and evaluation stay independent of the training or inference framework.</p>
+  <p>The shared file format used to validate and evaluate predictions from different frameworks.</p>
   <p class="source-note"><a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/predictions_schema.md" target="_blank" rel="noopener noreferrer">Canonical context</a></p>
 </article>
 
 <article class="card" id="term-wrapped-predictions" data-search-card
-  data-search-text="Wrapped predictions A predictions payload with schema version, prediction entries, and metadata needed to interpret how the artifact was produced.">
+  data-search-text="Wrapped predictions A file containing predictions, their schema version, and metadata about how they were produced.">
   <h3>Wrapped predictions</h3>
-  <p>A predictions payload with schema version, prediction entries, and metadata needed to interpret how the artifact was produced.</p>
+  <p>A file containing predictions, their schema version, and metadata about how they were produced.</p>
   <p class="source-note"><a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/predictions_schema.md" target="_blank" rel="noopener noreferrer">Canonical context</a></p>
 </article>
 
@@ -90,30 +89,30 @@
 </article>
 
 <article class="card" id="term-stable-lane" data-search-card
-  data-search-text="Stable lane Prediction validation and evaluation capabilities that form the product&#x27;s supported core boundary.">
+  data-search-text="Stable lane The supported core features for validating and evaluating predictions.">
   <h3>Stable lane</h3>
-  <p>Prediction validation and evaluation capabilities that form the product&#x27;s supported core boundary.</p>
+  <p>The supported core features for validating and evaluating predictions.</p>
   <p class="source-note"><a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/production_readiness.md" target="_blank" rel="noopener noreferrer">Canonical context</a></p>
 </article>
 
 <article class="card" id="term-bridge-lane" data-search-card
-  data-search-text="Bridge lane An adapter, exporter, or external training handoff that emits the stable predictions interface contract without replacing it.">
+  data-search-text="Bridge lane An adapter or export workflow that converts external outputs to the shared prediction format.">
   <h3>Bridge lane</h3>
-  <p>An adapter, exporter, or external training handoff that emits the stable predictions interface contract without replacing it.</p>
+  <p>An adapter or export workflow that converts external outputs to the shared prediction format.</p>
   <p class="source-note"><a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/byop_quickstarts.md" target="_blank" rel="noopener noreferrer">Canonical context</a></p>
 </article>
 
 <article class="card" id="term-benchmark-lane" data-search-card
-  data-search-text="Benchmark lane A qualification path for runtime or backend parity used after stable prediction evaluation is already working.">
+  data-search-text="Benchmark lane Checks whether runtimes or backends produce equivalent results, after Stable evaluation works.">
   <h3>Benchmark lane</h3>
-  <p>A qualification path for runtime or backend parity used after stable prediction evaluation is already working.</p>
+  <p>Checks whether runtimes or backends produce equivalent results, after Stable evaluation works.</p>
   <p class="source-note"><a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/benchmark_support_matrix.md" target="_blank" rel="noopener noreferrer">Canonical context</a></p>
 </article>
 
 <article class="card" id="term-research-lane" data-search-card
-  data-search-text="Research lane An opt-in experiment over a stable artifact whose output does not establish production readiness.">
+  data-search-text="Research lane An optional experiment using an evaluated baseline. Its results do not establish production readiness.">
   <h3>Research lane</h3>
-  <p>An opt-in experiment over a stable artifact whose output does not establish production readiness.</p>
+  <p>An optional experiment using an evaluated baseline. Its results do not establish production readiness.</p>
   <p class="source-note"><a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/research_lanes.md" target="_blank" rel="noopener noreferrer">Canonical context</a></p>
 </article>
 

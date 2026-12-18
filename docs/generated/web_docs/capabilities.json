@@ -10,7 +10,7 @@
     "Do not infer model quality from a synthetic proof or a successful dry run. Real COCO metrics require the coco extra and labeled inputs.",
     "Do not treat registered MCP tools as guaranteed execution. Runtime, dependency, data, and permission requirements still apply.",
     "The packaged adaptive image service abstains until CNN license review, quality qualification, and activation are completed separately. It is not a ready-to-run hosted detector.",
-    "The local OpenAI plugin is not a public ChatGPT directory listing. Provider authentication, hosting, and attachment handoff are separate deployment work."
+    "A local plugin requires a reviewed checkout. Directory publication, provider authentication, hosting and attachment handoff are separate deployment steps."
   ],
   "project": "YOLOZU",
   "resources": [
@@ -38,7 +38,7 @@
     {
       "description": "Command inputs, examples, side effects, dependencies, and maturity.",
       "id": "cli_manifest",
-      "source_sha256": "4bcc6ba6d590a270c8de949d3816ccf17222222849e2bf8c4211dc70567800cd",
+      "source_sha256": "196bece29b8bb18f2854fe9e461bbd38678df4766875907518bb7fbc7317de47",
       "title": "CLI tool manifest",
       "url": "https://raw.githubusercontent.com/ToppyMicroServices/YOLOZU/main/tools/manifest.json"
     },

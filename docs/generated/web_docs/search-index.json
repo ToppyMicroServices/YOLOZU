@@ -3,56 +3,56 @@
     "href": "index.html",
     "kind": "page",
     "search_text": "evaluate existing predictions stable validation report",
-    "summary": "Start with the stable predictions evaluation lane.",
+    "summary": "Check model predictions and score them against labeled data.",
     "title": "Evaluate existing predictions"
   },
   {
     "href": "start.html",
     "kind": "tutorial",
     "search_text": "install candidate wheel doctor proof validate eval coco tutorial",
-    "summary": "Self-contained proof, strict validation, real evaluation, and typed API.",
-    "title": "30-minute path"
+    "summary": "Create a small local dataset and score its predictions in about 30 minutes. This synthetic example tests the workflow. It cannot measure model accuracy.",
+    "title": "Your first evaluation"
   },
   {
     "href": "agents.html",
     "kind": "guide",
-    "search_text": "LLM agents ChatGPT OpenAI Claude MCP install discovery capabilities llms.txt Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities. Check a predictions JSON against the predictions interface contract before evaluation. Evaluate existing detections against a labeled dataset with a fixed protocol and inspect the resulting evidence. Integrate the typed Python API or discover local MCP tools and their input schemas before invoking them.",
-    "summary": "Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities.",
+    "search_text": "LLM agents ChatGPT OpenAI Claude MCP install discovery capabilities llms.txt Use an agent to check prediction files and evaluate them against labeled data. Check a predictions JSON against the predictions interface contract before evaluation. Evaluate existing detections against a labeled dataset with a fixed protocol and inspect the resulting evidence. Integrate the typed Python API or discover local MCP tools and their input schemas before invoking them.",
+    "summary": "Use an agent to check prediction files and evaluate them against labeled data.",
     "title": "Use YOLOZU with an LLM or agent"
   },
   {
     "href": "start.html#python-api-title",
     "kind": "api",
-    "search_text": "python api evaluate_coco typed strict The stable yolozu.api surface returns typed results and machine-readable exceptions without launching a subprocess or changing the working directory.",
-    "summary": "The stable yolozu.api surface returns typed results and machine-readable exceptions without launching a subprocess or changing the working directory.",
-    "title": "Use the same strict lane from Python"
+    "search_text": "python api evaluate_coco typed strict The Python API returns typed results and exceptions. It does not launch a subprocess or change your working directory.",
+    "summary": "The Python API returns typed results and exceptions. It does not launch a subprocess or change your working directory.",
+    "title": "Evaluate from Python"
   },
   {
     "href": "start.html",
     "kind": "lane",
-    "search_text": "stable Stable evaluation Validate wrapped predictions, pin the protocol, and produce a comparable report.",
-    "summary": "Validate wrapped predictions, pin the protocol, and produce a comparable report.",
+    "search_text": "stable Stable evaluation Check prediction files and score them with fixed evaluation settings.",
+    "summary": "Check prediction files and score them with fixed evaluation settings.",
     "title": "Stable evaluation"
   },
   {
     "href": "https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/byop_quickstarts.md",
     "kind": "lane",
-    "search_text": "bridge Bridge Export from an external framework into the same predictions interface contract.",
-    "summary": "Export from an external framework into the same predictions interface contract.",
+    "search_text": "bridge Bridge Convert outputs from another framework to YOLOZU's prediction format.",
+    "summary": "Convert outputs from another framework to YOLOZU's prediction format.",
     "title": "Bridge"
   },
   {
     "href": "https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/benchmark_support_matrix.md",
     "kind": "lane",
-    "search_text": "benchmark Benchmark Qualify runtime parity only after the stable evaluation artifact is working.",
-    "summary": "Qualify runtime parity only after the stable evaluation artifact is working.",
+    "search_text": "benchmark Benchmark Once evaluation works, check whether runtimes produce equivalent results.",
+    "summary": "Once evaluation works, check whether runtimes produce equivalent results.",
     "title": "Benchmark"
   },
   {
     "href": "https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/research_lanes.md",
     "kind": "lane",
-    "search_text": "research Research Run opt-in experiments over an already evaluated stable artifact and keep the maturity boundary visible.",
-    "summary": "Run opt-in experiments over an already evaluated stable artifact and keep the maturity boundary visible.",
+    "search_text": "research Research Run optional experiments against an evaluated baseline. These features remain experimental.",
+    "summary": "Run optional experiments against an evaluated baseline. These features remain experimental.",
     "title": "Research"
   },
   {
@@ -1591,43 +1591,43 @@
   {
     "href": "examples.html#example-labeled-first-evaluation",
     "kind": "example",
-    "search_text": "First COCO evaluation and release gate stable Generate eight visible labeled images with yolozu demo dataset, strictly validate the inputs, and run COCOeval before trying a portable release qualification pack. Known synthetic predictions check the workflow, not model accuracy. labeled_preview.png labeled_sample_coco.json labeled_sample_qualification/qualification.json labeled_sample_qualification/checksums.json",
-    "summary": "Generate eight visible labeled images with yolozu demo dataset, strictly validate the inputs, and run COCOeval before trying a portable release qualification pack. Known synthetic predictions check the workflow, not model accuracy.",
+    "search_text": "First COCO evaluation and release gate stable Generate eight labeled images, validate the inputs, and run COCOeval. The example also includes a release check. Its synthetic predictions test the workflow. They cannot measure model accuracy. labeled_preview.png labeled_sample_coco.json labeled_sample_qualification/qualification.json labeled_sample_qualification/checksums.json",
+    "summary": "Generate eight labeled images, validate the inputs, and run COCOeval. The example also includes a release check. Its synthetic predictions test the workflow. They cannot measure model accuracy.",
     "title": "First COCO evaluation and release gate"
   },
   {
     "href": "examples.html#example-external-predictions-bridge",
     "kind": "example",
-    "search_text": "External framework prediction artifacts bridge Detectron2, MMDetection, YOLOv8, and YOLOX examples converge on the same wrapped predictions interface contract before scoring. wrapped predictions JSON meta.export_settings adapter/source identity",
-    "summary": "Detectron2, MMDetection, YOLOv8, and YOLOX examples converge on the same wrapped predictions interface contract before scoring.",
+    "search_text": "External framework prediction artifacts bridge Convert Detectron2, MMDetection, YOLOv8, or YOLOX outputs to the shared prediction format before scoring. wrapped predictions JSON meta.export_settings adapter/source identity",
+    "summary": "Convert Detectron2, MMDetection, YOLOv8, or YOLOX outputs to the shared prediction format before scoring.",
     "title": "External framework prediction artifacts"
   },
   {
     "href": "examples.html#example-backend-support-audit",
     "kind": "example",
-    "search_text": "Backend support and skip semantics benchmark The generated support matrix records implemented, conditional, and unsupported backend paths without presenting a missing lane as a passing result. benchmark support metadata explicit support status skip or failure reason where applicable",
-    "summary": "The generated support matrix records implemented, conditional, and unsupported backend paths without presenting a missing lane as a passing result.",
-    "title": "Backend support and skip semantics"
+    "search_text": "Backend support and skipped runs benchmark The support matrix lists implemented, conditional, and unsupported backends. A skipped run has no passing result. benchmark support metadata explicit support status skip or failure reason where applicable",
+    "summary": "The support matrix lists implemented, conditional, and unsupported backends. A skipped run has no passing result.",
+    "title": "Backend support and skipped runs"
   },
   {
     "href": "examples.html#example-ttt-before-after",
     "kind": "example",
-    "search_text": "TTT Research evidence requirements research The bundled image is a synthetic documentation fixture. It demonstrates the required artifacts and provenance only; it does not establish method efficacy or promote TTT to Stable maturity. baseline_predictions.json method_predictions.json before_after_compare.json TTT log and plan",
-    "summary": "The bundled image is a synthetic documentation fixture. It demonstrates the required artifacts and provenance only; it does not establish method efficacy or promote TTT to Stable maturity.",
+    "search_text": "TTT Research evidence requirements research This synthetic documentation fixture shows the files and source records. It does not establish method efficacy. TTT remains a Research feature. baseline_predictions.json method_predictions.json before_after_compare.json TTT log and plan",
+    "summary": "This synthetic documentation fixture shows the files and source records. It does not establish method efficacy. TTT remains a Research feature.",
     "title": "TTT Research evidence requirements"
   },
   {
     "href": "glossary.html#term-predictions-interface-contract",
     "kind": "glossary",
-    "search_text": "Predictions interface contract The stable wrapped predictions boundary that lets validation and evaluation stay independent of the training or inference framework.",
-    "summary": "The stable wrapped predictions boundary that lets validation and evaluation stay independent of the training or inference framework.",
+    "search_text": "Predictions interface contract The shared file format used to validate and evaluate predictions from different frameworks.",
+    "summary": "The shared file format used to validate and evaluate predictions from different frameworks.",
     "title": "Predictions interface contract"
   },
   {
     "href": "glossary.html#term-wrapped-predictions",
     "kind": "glossary",
-    "search_text": "Wrapped predictions A predictions payload with schema version, prediction entries, and metadata needed to interpret how the artifact was produced.",
-    "summary": "A predictions payload with schema version, prediction entries, and metadata needed to interpret how the artifact was produced.",
+    "search_text": "Wrapped predictions A file containing predictions, their schema version, and metadata about how they were produced.",
+    "summary": "A file containing predictions, their schema version, and metadata about how they were produced.",
     "title": "Wrapped predictions"
   },
   {
@@ -1647,29 +1647,29 @@
   {
     "href": "glossary.html#term-stable-lane",
     "kind": "glossary",
-    "search_text": "Stable lane Prediction validation and evaluation capabilities that form the product's supported core boundary.",
-    "summary": "Prediction validation and evaluation capabilities that form the product's supported core boundary.",
+    "search_text": "Stable lane The supported core features for validating and evaluating predictions.",
+    "summary": "The supported core features for validating and evaluating predictions.",
     "title": "Stable lane"
   },
   {
     "href": "glossary.html#term-bridge-lane",
     "kind": "glossary",
-    "search_text": "Bridge lane An adapter, exporter, or external training handoff that emits the stable predictions interface contract without replacing it.",
-    "summary": "An adapter, exporter, or external training handoff that emits the stable predictions interface contract without replacing it.",
+    "search_text": "Bridge lane An adapter or export workflow that converts external outputs to the shared prediction format.",
+    "summary": "An adapter or export workflow that converts external outputs to the shared prediction format.",
     "title": "Bridge lane"
   },
   {
     "href": "glossary.html#term-benchmark-lane",
     "kind": "glossary",
-    "search_text": "Benchmark lane A qualification path for runtime or backend parity used after stable prediction evaluation is already working.",
-    "summary": "A qualification path for runtime or backend parity used after stable prediction evaluation is already working.",
+    "search_text": "Benchmark lane Checks whether runtimes or backends produce equivalent results, after Stable evaluation works.",
+    "summary": "Checks whether runtimes or backends produce equivalent results, after Stable evaluation works.",
     "title": "Benchmark lane"
   },
   {
     "href": "glossary.html#term-research-lane",
     "kind": "glossary",
-    "search_text": "Research lane An opt-in experiment over a stable artifact whose output does not establish production readiness.",
-    "summary": "An opt-in experiment over a stable artifact whose output does not establish production readiness.",
+    "search_text": "Research lane An optional experiment using an evaluated baseline. Its results do not establish production readiness.",
+    "summary": "An optional experiment using an evaluated baseline. Its results do not establish production readiness.",
     "title": "Research lane"
   },
   {

@@ -164,7 +164,7 @@ flowchart LR
 - [`docs/install.md`](docs/install.md): install, `doctor`, and environment setup
 - [`docs/byop_quickstarts.md`](docs/byop_quickstarts.md): checked Ultralytics, Detectron2, MMDetection, and YOLOX export-to-report paths
 - [`docs/case_studies/maskrcnn_eager_torchscript.md`](docs/case_studies/maskrcnn_eager_torchscript.md): real eager/TorchScript outputs evaluated through one pinned lane
-- [Searchable web docs](https://www.toppymicros.com/yolozu/docs/): self-contained strict 30-minute path, typed Python API, generated commands and schemas, examples, glossary, and failure guide
+- [Searchable web docs](https://www.toppymicros.com/yolozu/docs/): start with a 30-minute CPU evaluation, then look up the Python API, commands, schemas, examples, glossary and troubleshooting steps
 - [LLM discovery and onboarding](docs/llm_discovery.md): agent-readable guides, capability metadata, installation routes, and current usage boundaries
 
 ## Primary Focus

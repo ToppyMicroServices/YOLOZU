@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Use YOLOZU with an LLM or agent — YOLOZU Docs</title>
-  <meta name="description" content="Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities." />
+  <meta name="description" content="Use an agent to check prediction files and evaluate them against labeled data." />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#02213b" />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://www.toppymicros.com/yolozu/docs/agents.html" />
   <link rel="describedby" href="llms.txt" />
   <link rel="alternate" type="text/markdown" href="agents.md" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Use YOLOZU with an LLM or agent", "description": "Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities.", "url": "https://www.toppymicros.com/yolozu/docs/agents.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "YOLOZU Docs", "url": "https://www.toppymicros.com/yolozu/docs/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Use YOLOZU with an LLM or agent", "description": "Use an agent to check prediction files and evaluate them against labeled data.", "url": "https://www.toppymicros.com/yolozu/docs/agents.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "YOLOZU Docs", "url": "https://www.toppymicros.com/yolozu/docs/"}}</script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Use YOLOZU with an LLM or agent — YOLOZU Docs" />
-  <meta property="og:description" content="Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities." />
+  <meta property="og:description" content="Use an agent to check prediction files and evaluate them against labeled data." />
   <meta property="og:url" content="https://www.toppymicros.com/yolozu/docs/agents.html" />
   <meta property="og:site_name" content="ToppyMicroServices" />
   <meta name="twitter:card" content="summary" />
@@ -44,23 +44,23 @@
   <main id="main" class="container">
     <section class="section"><h1>Use YOLOZU with an LLM or agent</h1>
 
-<p>Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities.</p>
+<p>Use an agent to check prediction files and evaluate them against labeled data.</p>
 
-<p>Source docs version: 4.12.0. docs_version identifies the source checkout, not the installed package or latest PyPI release. Source URLs follow a mutable branch; check source_sha256 and provenance.json for this build. Inspect the installed CLI and MCP schemas before invoking tools.</p>
+<h2>First successful evaluation</h2>
+
+<p>The CPU tutorial creates sample inputs, validates them, and runs COCOeval. Installation needs network access. The example needs no model or dataset download.</p>
+
+<ul><li><a href="https://www.toppymicros.com/yolozu/docs/start.html">30-minute tutorial</a></li><li><a href="https://www.toppymicros.com/yolozu/docs/start.md">Tutorial Markdown</a></li></ul>
 
 <h2>When to use YOLOZU</h2>
 
 <ul><li>Check a predictions JSON against the predictions interface contract before evaluation.</li><li>Evaluate existing detections against a labeled dataset with a fixed protocol and inspect the resulting evidence.</li><li>Integrate the typed Python API or discover local MCP tools and their input schemas before invoking them.</li></ul>
 
-<h2>Limits and when not to use it</h2>
+<h2>Check before connecting</h2>
 
-<ul><li>Do not infer model quality from a synthetic proof or a successful dry run. Real COCO metrics require the coco extra and labeled inputs.</li><li>Do not treat registered MCP tools as guaranteed execution. Runtime, dependency, data, and permission requirements still apply.</li><li>The packaged adaptive image service abstains until CNN license review, quality qualification, and activation are completed separately. It is not a ready-to-run hosted detector.</li><li>The local OpenAI plugin is not a public ChatGPT directory listing. Provider authentication, hosting, and attachment handoff are separate deployment work.</li></ul>
+<p>Check the installed CLI and MCP schemas before running commands. The installed package may differ from these docs.</p>
 
-<h2>First successful evaluation</h2>
-
-<p>Start with the self-contained CPU evaluation tutorial. It creates its own inputs before strict validation and real COCOeval. Installation needs package network access; the subsequent toy workflow needs no model or dataset download.</p>
-
-<ul><li><a href="https://www.toppymicros.com/yolozu/docs/start.html">30-minute tutorial</a></li><li><a href="https://www.toppymicros.com/yolozu/docs/start.md">Tutorial Markdown</a></li></ul>
+<ul><li>Do not infer model quality from a synthetic proof or a successful dry run. Real COCO metrics require the coco extra and labeled inputs.</li><li>Do not treat registered MCP tools as guaranteed execution. Runtime, dependency, data, and permission requirements still apply.</li><li>The packaged adaptive image service abstains until CNN license review, quality qualification, and activation are completed separately. It is not a ready-to-run hosted detector.</li><li>A local plugin requires a reviewed checkout. Directory publication, provider authentication, hosting and attachment handoff are separate deployment steps.</li></ul>
 
 <h2>Inspect before connecting an MCP client</h2>
 
@@ -88,7 +88,7 @@ yolozu-mcp --transport stdio --surface image-service</code></pre>
 
 <ul><li><a href="https://raw.githubusercontent.com/ToppyMicroServices/YOLOZU/main/docs/image_service_mcp.md">Workflow source</a></li></ul>
 
-<h2>Starter prompts and expected boundaries</h2>
+<h2>Starting prompts</h2>
 
 <p>Prompt: Validate my existing detection predictions strictly with YOLOZU; report errors without repairing the input.</p>
 
@@ -107,6 +107,8 @@ yolozu-mcp --transport stdio --surface image-service</code></pre>
 <p>Expected: Explain that this guarantee is unavailable and that the default adaptive service abstains. Do not activate a model or fabricate a quality result.</p>
 
 <h2>Machine-readable references</h2>
+
+<p>These docs use source version 4.12.0. docs_version identifies the source checkout, not the installed package or latest PyPI release. Source URLs follow a mutable branch; check source_sha256 and provenance.json for this build. Inspect the installed CLI and MCP schemas before invoking tools.</p>
 
 <ul><li><a href="https://www.toppymicros.com/yolozu/docs/capabilities.json">Capability catalog</a></li><li><a href="https://www.toppymicros.com/yolozu/docs/llms.txt">LLM index</a></li></ul>
 

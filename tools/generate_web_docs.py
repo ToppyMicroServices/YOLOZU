@@ -20,7 +20,18 @@ DEFAULT_MANIFEST = REPO_ROOT / "tools" / "manifest.json"
 DEFAULT_SCHEMAS = REPO_ROOT / "docs" / "schemas"
 DEFAULT_CONTENT = REPO_ROOT / "docs" / "web_docs_content.json"
 DEFAULT_OUTPUT = REPO_ROOT / "docs" / "generated" / "web_docs"
-LANE_IDS = ("stable", "bridge", "benchmark", "research")
+LANE_ACTIONS = {
+    "stable": "Start evaluation",
+    "bridge": "Convert predictions",
+    "benchmark": "Check runtime support",
+    "research": "Explore research features",
+}
+LANE_IDS = tuple(LANE_ACTIONS)
+TUTORIAL_TITLE = "Your first evaluation"
+TUTORIAL_DESCRIPTION = (
+    "Create a small local dataset and score its predictions in about 30 minutes. "
+    "This synthetic example tests the workflow. It cannot measure model accuracy."
+)
 GENERATOR_PATH = "tools/generate_web_docs.py"
 VERSION_PATH = "yolozu/__init__.py"
 MCP_REFERENCE_PATH = "docs/generated/mcp_actions_tool_reference.json"
@@ -407,7 +418,7 @@ def _lane_cards(content: dict[str, Any]) -> str:
             )
             stable_return = (
                 f'<p><a href="{html.escape(return_href, quote=True)}">'
-                "Return to the stable artifact</a></p>"
+                "Start the tutorial</a></p>"
             )
         cards.append(
             f"""
@@ -416,7 +427,7 @@ def _lane_cards(content: dict[str, Any]) -> str:
   <span class="badge badge-{lane_id}">{html.escape(lane_id)}</span>
   <h3>{html.escape(title)}</h3>
   <p>{html.escape(summary)}</p>
-  <p><a href="{html.escape(start_page, quote=True)}">Open this lane</a></p>
+  <p><a href="{html.escape(start_page, quote=True)}">{LANE_ACTIONS[lane_id]}</a></p>
   {stable_return}
 </article>
 """
@@ -427,66 +438,57 @@ def _lane_cards(content: dict[str, Any]) -> str:
 def _render_index(content: dict[str, Any]) -> str:
     body = f"""
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Generated onboarding surface</span>
+  <span class="eyebrow">YOLOZU documentation</span>
   <h1 id="page-title">Evaluate existing predictions</h1>
-  <p class="lead">Start with one wrapped predictions artifact, validate the
-  predictions interface contract, and produce a comparable report. Search the
-  generated command and schema references without navigating the full repository
-  or PDF manual.</p>
+  <p class="lead">Check model predictions and score them against labeled data.
+  Start with the tutorial, or search for a command or file format.</p>
   <div class="hero-actions">
     <a class="button primary" href="start.html" data-docs-event="YOLOZU docs entry"
       data-event-target="30-minute-path">Start the 30-minute path</a>
     <a class="button" href="commands.html">Browse commands</a>
     <a class="button" href="schemas.html">Browse schemas</a>
   </div>
-  {_search_shell("Search every generated page")}
+  {_search_shell("Search the docs")}
 </section>
 <section class="section" aria-labelledby="lanes-title">
-  <h2 id="lanes-title">Choose the lane after the stable artifact works</h2>
-  <p class="section-copy">The four lanes are intentionally separate. Bridge,
-  Benchmark, and Research work extend or qualify the Stable evaluation boundary;
-  they do not silently promote themselves to Stable support.</p>
+  <h2 id="lanes-title">Choose a workflow</h2>
+  <p class="section-copy">Start with Stable evaluation. The other workflows
+  have separate requirements and support levels.</p>
   <div class="grid four">
     {_lane_cards(content)}
   </div>
 </section>
 <section class="section" aria-labelledby="surfaces-title">
-  <h2 id="surfaces-title">Short paths, repository-backed details</h2>
+  <h2 id="surfaces-title">Tutorial and reference</h2>
   <div class="grid two">
     <article class="card" data-search-card data-search-text="tutorial install doctor proof validate eval">
       <h3>30-minute tutorial</h3>
-      <p>Install, produce CPU-only proof artifacts, validate both sides, evaluate,
-      and read the report.</p>
+      <p>Install YOLOZU and evaluate a small local example on your CPU.</p>
       <a href="start.html">Follow the tutorial</a>
     </article>
     <article class="card" data-search-card data-search-text="generated commands manifest cli reference">
-      <h3>Generated command reference</h3>
-      <p>Every entry comes from <code>tools/manifest.json</code>, including
-      maturity, inputs, examples, and source links.</p>
+      <h3>Command reference</h3>
+      <p>Look up inputs, examples, and support levels from the tool manifest.</p>
       <a href="commands.html">Search commands</a>
     </article>
     <article class="card" data-search-card data-search-text="schema browser json predictions reports training research">
       <h3>Schema browser</h3>
-      <p>Inspect the checked-in prediction, evaluation, training, and Research
-      JSON Schema surfaces.</p>
+      <p>Look up the fields required in prediction files and reports.</p>
       <a href="schemas.html">Search schemas</a>
     </article>
     <article class="card" data-search-card data-search-text="examples reports overlays expected files">
       <h3>Examples and report reading</h3>
-      <p>See report and overlay examples, expected companion files, and the
-      checklist for fair comparison.</p>
+      <p>Read sample reports and check what you need for a comparison.</p>
       <a href="examples.html">Open examples</a>
     </article>
     <article class="card" data-search-card data-search-text="glossary interface contract protocol lane">
       <h3>Glossary</h3>
-      <p>Use the same terms for artifacts, protocol identity, maturity, and
-      skipped lanes.</p>
+      <p>Find definitions for terms used in the docs.</p>
       <a href="glossary.html">Open glossary</a>
     </article>
     <article class="card" data-search-card data-search-text="troubleshooting failures doctor validation drift">
       <h3>What can go wrong</h3>
-      <p>Start from observed symptoms, verify the report, and avoid attributing
-      drift before inputs and protocol align.</p>
+      <p>Find a symptom, check its cause, and choose the next step.</p>
       <a href="troubleshooting.html">Open the failure guide</a>
     </article>
   </div>
@@ -571,9 +573,8 @@ def _render_start(content: dict[str, Any]) -> str:
     body = f"""
 <section class="hero" aria-labelledby="page-title">
   <span class="eyebrow">Stable lane</span>
-  <h1 id="page-title">A 30-minute path to a checked report</h1>
-  <p class="lead">This path creates every dataset and prediction input locally,
-  evaluates it strictly, and works unchanged outside the source checkout.</p>
+  <h1 id="page-title">{html.escape(TUTORIAL_TITLE)}</h1>
+  <p class="lead">{html.escape(TUTORIAL_DESCRIPTION)}</p>
   {_search_shell("Filter steps or search all docs")}
 </section>
 <section class="section" aria-labelledby="steps-title">
@@ -619,8 +620,8 @@ def _render_start(content: dict[str, Any]) -> str:
     return _layout(
         content=content,
         page_id="start",
-        title="30-minute path",
-        description="Self-contained proof artifacts, strict validation, real evaluation, and a typed Python API.",
+        title=TUTORIAL_TITLE,
+        description=TUTORIAL_DESCRIPTION,
         body=body,
     )
 
@@ -634,11 +635,8 @@ def _markdown_code(commands: list[str], language: str = "bash") -> str:
 
 def _render_start_markdown(content: dict[str, Any]) -> str:
     parts = [
-        "# A 30-minute path to a checked report",
-        (
-            "Create all tutorial inputs locally, then validate and evaluate existing predictions. "
-            "This is a synthetic proof of the tooling, not model-quality evidence."
-        ),
+        f"# {TUTORIAL_TITLE}",
+        TUTORIAL_DESCRIPTION,
         f"[HTML version]({_doc_url(content, 'start.html')})",
     ]
     for step in content["tutorial"]["thirty_minute"]:
@@ -671,28 +669,32 @@ def _agent_blocks(content: dict[str, Any]) -> list[tuple[str, Any]]:
     guide = content["agent_guide"]
     blocks: list[tuple[str, Any]] = [
         ("h1", guide["title"]), ("p", guide["summary"]),
-        ("p", f"Source docs version: {_docs_version()}. {VERSION_SCOPE}"),
-        ("h2", "When to use YOLOZU"), ("ul", guide["use_when"]),
-        ("h2", "Limits and when not to use it"), ("ul", guide["not_for"]),
         ("h2", "First successful evaluation"),
-        ("p", "Start with the self-contained CPU evaluation tutorial. It creates its own "
-         "inputs before strict validation and real COCOeval. Installation needs package "
-         "network access; the subsequent toy workflow needs no model or dataset download."),
+        ("p", "The CPU tutorial creates sample inputs, validates them, and runs COCOeval. "
+         "Installation needs network access. The example needs no model or dataset download."),
         ("links", [("30-minute tutorial", _doc_url(content, "start.html")),
                    ("Tutorial Markdown", _doc_url(content, "start.md"))]),
     ]
+    blocks.extend([
+        ("h2", "When to use YOLOZU"), ("ul", guide["use_when"]),
+        ("h2", "Check before connecting"),
+        ("p", "Check the installed CLI and MCP schemas before running commands. "
+         "The installed package may differ from these docs."),
+        ("ul", guide["not_for"]),
+    ])
     for workflow in guide["workflows"]:
         blocks.extend([
             ("h2", workflow["title"]), ("p", workflow["description"]),
             ("code", workflow["commands"]), ("p", workflow["expected"]),
             ("links", [("Workflow source", _raw_source_url(content, workflow["source"]))]),
         ])
-    blocks.append(("h2", "Starter prompts and expected boundaries"))
+    blocks.append(("h2", "Starting prompts"))
     for prompt in guide["prompts"]:
         blocks.extend([("p", f"Prompt: {prompt['prompt']}"),
                        ("p", f"Expected: {prompt['expected']}")])
     blocks.extend([
         ("h2", "Machine-readable references"),
+        ("p", f"These docs use source version {_docs_version()}. {VERSION_SCOPE}"),
         ("links", [("Capability catalog", _doc_url(content, "capabilities.json")),
                    ("LLM index", _doc_url(content, "llms.txt"))]),
     ])
@@ -866,23 +868,21 @@ def _render_commands(content: dict[str, Any], tools: list[dict[str, Any]]) -> st
         )
     body = f"""
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Generated from tools/manifest.json</span>
+  <span class="eyebrow">Reference</span>
   <h1 id="page-title">Command reference</h1>
-  <p class="lead">{len(tools)} manifest entries with declared maturity, inputs,
-  examples, implementation paths, and documentation links. The manifest remains
-  the source of truth.</p>
+  <p class="lead">Find a command, its inputs, and an example.
+  Entries are generated from <code>tools/manifest.json</code> and include support levels and source links.</p>
   {_search_shell("Filter command IDs, summaries, flags, and examples")}
 </section>
 <section class="section" aria-labelledby="commands-title">
-  <h2 id="commands-title">Manifested tools</h2>
+  <h2 id="commands-title">Commands</h2>
   <aside class="callout" data-search-card
     data-search-text="installed command repository checkout entrypoint yolozu yolozu-mcp tools scripts">
-    <h3>Installed commands and repository-only entrypoints</h3>
+    <h3>Package commands or source scripts?</h3>
     <p>Use <code>yolozu</code>, <code>yolozu-mcp</code>, and the documented
-    <code>yolozu.api</code> symbols from an installed package. Entries beginning
-    with <code>tools/</code> or <code>scripts/</code> are maintainer and
-    source-checkout commands unless their entry explicitly documents an installed
-    console command.</p>
+    <code>yolozu.api</code> symbols from the installed package.
+    Commands starting with <code>tools/</code> or <code>scripts/</code> need the source
+    checkout unless the entry gives an installed alternative.</p>
   </aside>
   <div class="tool-list">{''.join(cards)}</div>
   <p class="source-note">{_source_link(content, "tools/manifest.json", "Open the source manifest")}.</p>
@@ -943,15 +943,14 @@ def _render_schemas(content: dict[str, Any], schemas: list[dict[str, Any]]) -> s
         )
     body = f"""
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Generated from docs/schemas/*.json</span>
+  <span class="eyebrow">File formats</span>
   <h1 id="page-title">Schema browser</h1>
-  <p class="lead">{len(schemas)} checked-in JSON Schemas covering predictions,
-  evaluation reports, training handoff, registry records, and Research artifacts.
-  Open the source schema for complete field constraints.</p>
+  <p class="lead">Find the fields required in YOLOZU files.
+  Each entry links to the full JSON Schema, including validation rules.</p>
   {_search_shell("Filter schema titles, paths, properties, or descriptions")}
 </section>
 <section class="section" aria-labelledby="schemas-title">
-  <h2 id="schemas-title">Checked-in schema surfaces</h2>
+  <h2 id="schemas-title">Schemas</h2>
   <div class="schema-list">{''.join(cards)}</div>
   <p class="source-note">{_source_link(content, "docs/schema_governance.md", "Schema governance and lifecycle")}.</p>
 </section>
@@ -1018,10 +1017,9 @@ def _render_examples(content: dict[str, Any]) -> str:
     )
     body = f"""
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Artifact-backed examples</span>
+  <span class="eyebrow">Reports and images</span>
   <h1 id="page-title">Examples and report reading</h1>
-  <p class="lead">Each example points back to checked-in repository evidence and
-  lists the companion files or fields needed to interpret it.</p>
+  <p class="lead">See what each workflow produces and which files to inspect.</p>
   {_search_shell("Filter examples, lanes, and expected files")}
 </section>
 <section class="section" aria-labelledby="gallery-title">
@@ -1070,10 +1068,9 @@ def _render_glossary(content: dict[str, Any]) -> str:
         )
     body = f"""
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Curated from repository SSOT</span>
+  <span class="eyebrow">Reference</span>
   <h1 id="page-title">Glossary</h1>
-  <p class="lead">Terms for the predictions boundary, protocol identity, maturity
-  lanes, and comparison evidence.</p>
+  <p class="lead">Terms used in the evaluation workflow and reports.</p>
   {_search_shell("Filter glossary terms and definitions")}
 </section>
 <section class="section" aria-labelledby="terms-title">
@@ -1115,15 +1112,14 @@ def _render_troubleshooting(content: dict[str, Any]) -> str:
         )
     body = f"""
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Fail visibly</span>
+  <span class="eyebrow">Troubleshooting</span>
   <h1 id="page-title">What can go wrong</h1>
-  <p class="lead">Start from observed output, verify the relevant artifact, and
-  change only the condition supported by evidence. A skipped or unavailable lane
-  is not a successful result.</p>
+  <p class="lead">Find the symptom below and check the report before changing settings.
+  Skipped runs do not count as successful results.</p>
   {_search_shell("Filter symptoms, checks, and next actions")}
 </section>
 <section class="section" aria-labelledby="failures-title">
-  <h2 id="failures-title">Symptom → verification → next action</h2>
+  <h2 id="failures-title">Common problems</h2>
   <div class="grid two">{''.join(cards)}</div>
 </section>
 """
@@ -1145,14 +1141,14 @@ def _search_index(
         {
             "title": "Evaluate existing predictions",
             "kind": "page",
-            "summary": "Start with the stable predictions evaluation lane.",
+            "summary": "Check model predictions and score them against labeled data.",
             "href": "index.html",
             "search_text": "evaluate existing predictions stable validation report",
         },
         {
-            "title": "30-minute path",
+            "title": TUTORIAL_TITLE,
             "kind": "tutorial",
-            "summary": "Self-contained proof, strict validation, real evaluation, and typed API.",
+            "summary": TUTORIAL_DESCRIPTION,
             "href": "start.html",
             "search_text": "install candidate wheel doctor proof validate eval coco tutorial",
         },

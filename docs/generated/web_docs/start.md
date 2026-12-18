@@ -1,10 +1,10 @@
-# A 30-minute path to a checked report
+# Your first evaluation
 
-Create all tutorial inputs locally, then validate and evaluate existing predictions. This is a synthetic proof of the tooling, not model-quality evidence.
+Create a small local dataset and score its predictions in about 30 minutes. This synthetic example tests the workflow. It cannot measure model accuracy.
 
 [HTML version](https://www.toppymicros.com/yolozu/docs/start.html)
 
-## 0–5 minutes: Install the evaluation extra in an isolated environment
+## 0–5 minutes: Install in a virtual environment
 
 ```bash
 python3 -m venv .venv
@@ -13,9 +13,9 @@ python -m pip install "yolozu[coco]"
 mkdir -p yolozu-quickstart && cd yolozu-quickstart
 ```
 
-Expected: The active environment contains YOLOZU and pycocotools. For a candidate build, install the candidate wheel plus pycocotools instead; the remaining commands are unchanged and run outside the source checkout.
+Expected: YOLOZU and pycocotools are installed. For a candidate build, install its wheel and pycocotools instead. The remaining commands also work outside the source checkout.
 
-## 5–10 minutes: Create every tutorial input locally
+## 5–10 minutes: Create the sample data
 
 ```bash
 yolozu doctor --proof --output reports/quickstart/doctor.json --proof-dir reports/quickstart/proof
@@ -23,24 +23,24 @@ yolozu doctor --proof --output reports/quickstart/doctor.json --proof-dir report
 
 Expected: The proof writes reports/quickstart/proof/toy_dataset, known_predictions.json, eval_report.json, and proof_report.json without downloading a model or dataset.
 
-## 10–18 minutes: Check both interface boundaries explicitly
+## 10–18 minutes: Validate the dataset and predictions
 
 ```bash
 yolozu validate dataset reports/quickstart/proof/toy_dataset --split val2017 --strict
 yolozu validate predictions reports/quickstart/proof/known_predictions.json --strict
 ```
 
-Expected: Both validators exit successfully. These paths are outputs of the preceding proof command, not repository fixtures or guessed user paths.
+Expected: Both validators pass using the files created in the previous step.
 
-## 18–23 minutes: Run real COCOeval with concise flags
+## 18–23 minutes: Run COCO evaluation
 
 ```bash
 yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 -o reports/quickstart/eval_coco.json
 ```
 
-Expected: eval_coco.json has status ok, dry_run false, validation mode strict, repair disabled, and real COCO metrics. Evaluation is strict by default.
+Expected: The command writes eval_coco.json with COCO metrics. Validation is strict by default. Inputs are not repaired.
 
-## 23–27 minutes: Inspect the real report
+## 23–27 minutes: Read the report
 
 ```bash
 python -m json.tool reports/quickstart/eval_coco.json
@@ -52,17 +52,17 @@ Expected: Confirm status ok, dry_run false, validation mode strict, repair disab
 
 Expected: Confirm task, dataset/split, prediction source, export settings, protocol identity, metric family, and any skipped lane before comparing two reports.
 
-## Core-install fallback (not real evaluation)
+## Without pycocotools
 
-Use this only when pycocotools is intentionally unavailable. It performs strict validation and conversion, writes dry_run true, and leaves all metrics null; do not present it as evaluation evidence.
+A dry run checks and converts the inputs without computing metrics. The report records dry_run true and null metrics.
 
 ```bash
 yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 --dry-run -o reports/quickstart/eval_coco_dry_run.json
 ```
 
-## Use the same strict lane from Python
+## Evaluate from Python
 
-The stable yolozu.api surface returns typed results and machine-readable exceptions without launching a subprocess or changing the working directory.
+The Python API returns typed results and exceptions. It does not launch a subprocess or change your working directory.
 
 ```python
 from pathlib import Path
@@ -89,7 +89,7 @@ Expected: The call uses the inputs created by doctor --proof, validates strictly
 3. Run a CPU-only evaluation with the same dataset, split, and fixed protocol.
 4. Compare two wrapped prediction artifacts and their reports.
 5. Fill out docs/evaluation_protocol_template.md for the run.
-6. Choose stable evaluation, backend parity, or a Research lane from evidence—not from a missing feature assumption.
+6. Choose the next workflow using its documented requirements and support level.
 
 [Evaluation protocol template](https://raw.githubusercontent.com/ToppyMicroServices/YOLOZU/main/docs/evaluation_protocol_template.md)
 
