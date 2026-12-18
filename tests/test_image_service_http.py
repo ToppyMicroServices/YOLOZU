@@ -31,13 +31,7 @@ class TestHTTPBounds(unittest.IsolatedAsyncioTestCase):
         async def app(scope, receive, send):
             forwarded.append(await receive())
 
-        with (
-            patch("yolozu.integrations.image_service_http.MAX_HTTP_BODY_BYTES", 8),
-            patch(
-                "yolozu.integrations.image_service_http.HTTP_UPLOAD_TIMEOUT_SECONDS",
-                0.02,
-            ),
-        ):
+        with patch("yolozu.integrations.image_service_http.MAX_HTTP_BODY_BYTES", 8):
             await ImageServiceHTTPBounds(app)(
                 {"type": "http", "method": "POST", "headers": headers}, receive, send
             )
@@ -59,7 +53,13 @@ class TestHTTPBounds(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(forwarded, [])
 
     async def test_stalled_upload_times_out_before_mcp(self):
-        responses, forwarded = await self.exercise([], slow=True)
+        # Only this case needs a short deadline. Chunk replay can be
+        # descheduled for longer than 20 ms on a busy test runner.
+        with patch(
+            "yolozu.integrations.image_service_http.HTTP_UPLOAD_TIMEOUT_SECONDS",
+            0.02,
+        ):
+            responses, forwarded = await self.exercise([], slow=True)
         self.assertEqual(responses[0]["status"], 408)
         self.assertEqual(forwarded, [])
 
