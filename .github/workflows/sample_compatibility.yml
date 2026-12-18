@@ -42,7 +42,7 @@ jobs:
           - {os: ubuntu-latest, python: "3.13", dependencies: latest}
           - {os: ubuntu-latest, python: "3.14", dependencies: latest}
           - {os: ubuntu-latest, python: "3.10", dependencies: minimum}
-          - {os: macos-14, python: "3.14", dependencies: latest}
+          - {os: macos-15, python: "3.14", dependencies: latest}
           - {os: windows-latest, python: "3.12", dependencies: latest}
     defaults:
       run:
