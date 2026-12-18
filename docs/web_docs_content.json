@@ -8,7 +8,7 @@
   },
   "agent_guide": {
     "title": "Use YOLOZU with an LLM or agent",
-    "summary": "Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities.",
+    "summary": "Use an agent to check prediction files and evaluate them against labeled data.",
     "use_when": [
       "Check a predictions JSON against the predictions interface contract before evaluation.",
       "Evaluate existing detections against a labeled dataset with a fixed protocol and inspect the resulting evidence.",
@@ -18,7 +18,7 @@
       "Do not infer model quality from a synthetic proof or a successful dry run. Real COCO metrics require the coco extra and labeled inputs.",
       "Do not treat registered MCP tools as guaranteed execution. Runtime, dependency, data, and permission requirements still apply.",
       "The packaged adaptive image service abstains until CNN license review, quality qualification, and activation are completed separately. It is not a ready-to-run hosted detector.",
-      "The local OpenAI plugin is not a public ChatGPT directory listing. Provider authentication, hosting, and attachment handoff are separate deployment work."
+      "A local plugin requires a reviewed checkout. Directory publication, provider authentication, hosting and attachment handoff are separate deployment steps."
     ],
     "workflows": [
       {
@@ -145,28 +145,28 @@
     {
       "id": "stable",
       "title": "Stable evaluation",
-      "summary": "Validate wrapped predictions, pin the protocol, and produce a comparable report.",
+      "summary": "Check prediction files and score them with fixed evaluation settings.",
       "start_page": "start.html",
       "source": "docs/production_readiness.md"
     },
     {
       "id": "bridge",
       "title": "Bridge",
-      "summary": "Export from an external framework into the same predictions interface contract.",
+      "summary": "Convert outputs from another framework to YOLOZU's prediction format.",
       "start_page": "https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/byop_quickstarts.md",
       "source": "docs/byop_quickstarts.md"
     },
     {
       "id": "benchmark",
       "title": "Benchmark",
-      "summary": "Qualify runtime parity only after the stable evaluation artifact is working.",
+      "summary": "Once evaluation works, check whether runtimes produce equivalent results.",
       "start_page": "https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/benchmark_support_matrix.md",
       "source": "docs/benchmark_support_matrix.md"
     },
     {
       "id": "research",
       "title": "Research",
-      "summary": "Run opt-in experiments over an already evaluated stable artifact and keep the maturity boundary visible.",
+      "summary": "Run optional experiments against an evaluated baseline. These features remain experimental.",
       "start_page": "https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/research_lanes.md",
       "source": "docs/research_lanes.md",
       "stable_return": "start.html"
@@ -176,18 +176,18 @@
     "thirty_minute": [
       {
         "minutes": "0–5",
-        "title": "Install the evaluation extra in an isolated environment",
+        "title": "Install in a virtual environment",
         "commands": [
           "python3 -m venv .venv",
           ". .venv/bin/activate",
           "python -m pip install \"yolozu[coco]\"",
           "mkdir -p yolozu-quickstart && cd yolozu-quickstart"
         ],
-        "expected": "The active environment contains YOLOZU and pycocotools. For a candidate build, install the candidate wheel plus pycocotools instead; the remaining commands are unchanged and run outside the source checkout."
+        "expected": "YOLOZU and pycocotools are installed. For a candidate build, install its wheel and pycocotools instead. The remaining commands also work outside the source checkout."
       },
       {
         "minutes": "5–10",
-        "title": "Create every tutorial input locally",
+        "title": "Create the sample data",
         "commands": [
           "yolozu doctor --proof --output reports/quickstart/doctor.json --proof-dir reports/quickstart/proof"
         ],
@@ -195,24 +195,24 @@
       },
       {
         "minutes": "10–18",
-        "title": "Check both interface boundaries explicitly",
+        "title": "Validate the dataset and predictions",
         "commands": [
           "yolozu validate dataset reports/quickstart/proof/toy_dataset --split val2017 --strict",
           "yolozu validate predictions reports/quickstart/proof/known_predictions.json --strict"
         ],
-        "expected": "Both validators exit successfully. These paths are outputs of the preceding proof command, not repository fixtures or guessed user paths."
+        "expected": "Both validators pass using the files created in the previous step."
       },
       {
         "minutes": "18–23",
-        "title": "Run real COCOeval with concise flags",
+        "title": "Run COCO evaluation",
         "commands": [
           "yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 -o reports/quickstart/eval_coco.json"
         ],
-        "expected": "eval_coco.json has status ok, dry_run false, validation mode strict, repair disabled, and real COCO metrics. Evaluation is strict by default."
+        "expected": "The command writes eval_coco.json with COCO metrics. Validation is strict by default. Inputs are not repaired."
       },
       {
         "minutes": "23–27",
-        "title": "Inspect the real report",
+        "title": "Read the report",
         "commands": [
           "python -m json.tool reports/quickstart/eval_coco.json"
         ],
@@ -226,9 +226,9 @@
       }
     ],
     "dry_run_fallback": {
-      "title": "Core-install fallback (not real evaluation)",
+      "title": "Without pycocotools",
       "command": "yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 --dry-run -o reports/quickstart/eval_coco_dry_run.json",
-      "description": "Use this only when pycocotools is intentionally unavailable. It performs strict validation and conversion, writes dry_run true, and leaves all metrics null; do not present it as evaluation evidence."
+      "description": "A dry run checks and converts the inputs without computing metrics. The report records dry_run true and null metrics."
     },
     "two_hour": [
       "Complete the 30-minute stable path.",
@@ -236,12 +236,12 @@
       "Run a CPU-only evaluation with the same dataset, split, and fixed protocol.",
       "Compare two wrapped prediction artifacts and their reports.",
       "Fill out docs/evaluation_protocol_template.md for the run.",
-      "Choose stable evaluation, backend parity, or a Research lane from evidence—not from a missing feature assumption."
+      "Choose the next workflow using its documented requirements and support level."
     ]
   },
   "python_api": {
-    "title": "Use the same strict lane from Python",
-    "description": "The stable yolozu.api surface returns typed results and machine-readable exceptions without launching a subprocess or changing the working directory.",
+    "title": "Evaluate from Python",
+    "description": "The Python API returns typed results and exceptions. It does not launch a subprocess or change your working directory.",
     "source": "docs/python_api.md",
     "example": "from pathlib import Path\n\nfrom yolozu.api import evaluate_coco\n\nworkspace = Path.cwd().resolve()\nresult = evaluate_coco(\n    dataset=workspace / \"reports/quickstart/proof/toy_dataset\",\n    predictions=workspace / \"reports/quickstart/proof/known_predictions.json\",\n    split=\"val2017\",\n)\nprint(result.to_dict()[\"metrics\"])",
     "expected": "The call uses the inputs created by doctor --proof, validates strictly by default, and returns a CocoEvaluationResult. Pass dry_run=True only when metrics are intentionally unavailable."
@@ -265,7 +265,7 @@
       "id": "labeled-first-evaluation",
       "title": "First COCO evaluation and release gate",
       "lane": "stable",
-      "description": "Generate eight visible labeled images with yolozu demo dataset, strictly validate the inputs, and run COCOeval before trying a portable release qualification pack. Known synthetic predictions check the workflow, not model accuracy.",
+      "description": "Generate eight labeled images, validate the inputs, and run COCOeval. The example also includes a release check. Its synthetic predictions test the workflow. They cannot measure model accuracy.",
       "source": "docs/labeled_sample.md",
       "expected_files": [
         "labeled_preview.png",
@@ -278,7 +278,7 @@
       "id": "external-predictions-bridge",
       "title": "External framework prediction artifacts",
       "lane": "bridge",
-      "description": "Detectron2, MMDetection, YOLOv8, and YOLOX examples converge on the same wrapped predictions interface contract before scoring.",
+      "description": "Convert Detectron2, MMDetection, YOLOv8, or YOLOX outputs to the shared prediction format before scoring.",
       "source": "docs/byop_quickstarts.md",
       "expected_files": [
         "wrapped predictions JSON",
@@ -288,9 +288,9 @@
     },
     {
       "id": "backend-support-audit",
-      "title": "Backend support and skip semantics",
+      "title": "Backend support and skipped runs",
       "lane": "benchmark",
-      "description": "The generated support matrix records implemented, conditional, and unsupported backend paths without presenting a missing lane as a passing result.",
+      "description": "The support matrix lists implemented, conditional, and unsupported backends. A skipped run has no passing result.",
       "source": "yolozu/data/manifest/benchmark_support.json",
       "expected_files": [
         "benchmark support metadata",
@@ -302,7 +302,7 @@
       "id": "ttt-before-after",
       "title": "TTT Research evidence requirements",
       "lane": "research",
-      "description": "The bundled image is a synthetic documentation fixture. It demonstrates the required artifacts and provenance only; it does not establish method efficacy or promote TTT to Stable maturity.",
+      "description": "This synthetic documentation fixture shows the files and source records. It does not establish method efficacy. TTT remains a Research feature.",
       "image_source": "docs/assets/ttt_method_results_summary.png",
       "image_output": "ttt-method-results.png",
       "source": "docs/assets/ttt_method_results_source.json",
@@ -318,12 +318,12 @@
   "glossary": [
     {
       "term": "Predictions interface contract",
-      "definition": "The stable wrapped predictions boundary that lets validation and evaluation stay independent of the training or inference framework.",
+      "definition": "The shared file format used to validate and evaluate predictions from different frameworks.",
       "source": "docs/predictions_schema.md"
     },
     {
       "term": "Wrapped predictions",
-      "definition": "A predictions payload with schema version, prediction entries, and metadata needed to interpret how the artifact was produced.",
+      "definition": "A file containing predictions, their schema version, and metadata about how they were produced.",
       "source": "docs/predictions_schema.md"
     },
     {
@@ -338,22 +338,22 @@
     },
     {
       "term": "Stable lane",
-      "definition": "Prediction validation and evaluation capabilities that form the product's supported core boundary.",
+      "definition": "The supported core features for validating and evaluating predictions.",
       "source": "docs/production_readiness.md"
     },
     {
       "term": "Bridge lane",
-      "definition": "An adapter, exporter, or external training handoff that emits the stable predictions interface contract without replacing it.",
+      "definition": "An adapter or export workflow that converts external outputs to the shared prediction format.",
       "source": "docs/byop_quickstarts.md"
     },
     {
       "term": "Benchmark lane",
-      "definition": "A qualification path for runtime or backend parity used after stable prediction evaluation is already working.",
+      "definition": "Checks whether runtimes or backends produce equivalent results, after Stable evaluation works.",
       "source": "docs/benchmark_support_matrix.md"
     },
     {
       "term": "Research lane",
-      "definition": "An opt-in experiment over a stable artifact whose output does not establish production readiness.",
+      "definition": "An optional experiment using an evaluated baseline. Its results do not establish production readiness.",
       "source": "docs/research_lanes.md"
     },
     {

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>30-minute path — YOLOZU Docs</title>
-  <meta name="description" content="Self-contained proof artifacts, strict validation, real evaluation, and a typed Python API." />
+  <title>Your first evaluation — YOLOZU Docs</title>
+  <meta name="description" content="Create a small local dataset and score its predictions in about 30 minutes. This synthetic example tests the workflow. It cannot measure model accuracy." />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#02213b" />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://www.toppymicros.com/yolozu/docs/start.html" />
   <link rel="describedby" href="llms.txt" />
   <link rel="alternate" type="text/markdown" href="start.md" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "30-minute path", "description": "Self-contained proof artifacts, strict validation, real evaluation, and a typed Python API.", "url": "https://www.toppymicros.com/yolozu/docs/start.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "YOLOZU Docs", "url": "https://www.toppymicros.com/yolozu/docs/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Your first evaluation", "description": "Create a small local dataset and score its predictions in about 30 minutes. This synthetic example tests the workflow. It cannot measure model accuracy.", "url": "https://www.toppymicros.com/yolozu/docs/start.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "YOLOZU Docs", "url": "https://www.toppymicros.com/yolozu/docs/"}}</script>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="30-minute path — YOLOZU Docs" />
-  <meta property="og:description" content="Self-contained proof artifacts, strict validation, real evaluation, and a typed Python API." />
+  <meta property="og:title" content="Your first evaluation — YOLOZU Docs" />
+  <meta property="og:description" content="Create a small local dataset and score its predictions in about 30 minutes. This synthetic example tests the workflow. It cannot measure model accuracy." />
   <meta property="og:url" content="https://www.toppymicros.com/yolozu/docs/start.html" />
   <meta property="og:site_name" content="ToppyMicroServices" />
   <meta name="twitter:card" content="summary" />
@@ -45,9 +45,8 @@
 
 <section class="hero" aria-labelledby="page-title">
   <span class="eyebrow">Stable lane</span>
-  <h1 id="page-title">A 30-minute path to a checked report</h1>
-  <p class="lead">This path creates every dataset and prediction input locally,
-  evaluates it strictly, and works unchanged outside the source checkout.</p>
+  <h1 id="page-title">Your first evaluation</h1>
+  <p class="lead">Create a small local dataset and score its predictions in about 30 minutes. This synthetic example tests the workflow. It cannot measure model accuracy.</p>
 
 <div class="search-shell" role="search">
   <label for="docs-search">Filter steps or search all docs</label>
@@ -63,45 +62,45 @@
   <div class="steps">
 
 <article class="step" data-search-card
-  data-search-text="0–5 Install the evaluation extra in an isolated environment The active environment contains YOLOZU and pycocotools. For a candidate build, install the candidate wheel plus pycocotools instead; the remaining commands are unchanged and run outside the source checkout. python3 -m venv .venv . .venv/bin/activate python -m pip install &quot;yolozu[coco]&quot; mkdir -p yolozu-quickstart &amp;&amp; cd yolozu-quickstart">
+  data-search-text="0–5 Install in a virtual environment YOLOZU and pycocotools are installed. For a candidate build, install its wheel and pycocotools instead. The remaining commands also work outside the source checkout. python3 -m venv .venv . .venv/bin/activate python -m pip install &quot;yolozu[coco]&quot; mkdir -p yolozu-quickstart &amp;&amp; cd yolozu-quickstart">
   <div class="meta"><span>0–5 minutes</span></div>
-  <h3>Install the evaluation extra in an isolated environment</h3>
+  <h3>Install in a virtual environment</h3>
   <pre><code>python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install &quot;yolozu[coco]&quot;
 mkdir -p yolozu-quickstart &amp;&amp; cd yolozu-quickstart</code></pre>
-  <p><strong>Expected:</strong> The active environment contains YOLOZU and pycocotools. For a candidate build, install the candidate wheel plus pycocotools instead; the remaining commands are unchanged and run outside the source checkout.</p>
+  <p><strong>Expected:</strong> YOLOZU and pycocotools are installed. For a candidate build, install its wheel and pycocotools instead. The remaining commands also work outside the source checkout.</p>
 </article>
 
 <article class="step" data-search-card
-  data-search-text="5–10 Create every tutorial input locally The proof writes reports/quickstart/proof/toy_dataset, known_predictions.json, eval_report.json, and proof_report.json without downloading a model or dataset. yolozu doctor --proof --output reports/quickstart/doctor.json --proof-dir reports/quickstart/proof">
+  data-search-text="5–10 Create the sample data The proof writes reports/quickstart/proof/toy_dataset, known_predictions.json, eval_report.json, and proof_report.json without downloading a model or dataset. yolozu doctor --proof --output reports/quickstart/doctor.json --proof-dir reports/quickstart/proof">
   <div class="meta"><span>5–10 minutes</span></div>
-  <h3>Create every tutorial input locally</h3>
+  <h3>Create the sample data</h3>
   <pre><code>yolozu doctor --proof --output reports/quickstart/doctor.json --proof-dir reports/quickstart/proof</code></pre>
   <p><strong>Expected:</strong> The proof writes reports/quickstart/proof/toy_dataset, known_predictions.json, eval_report.json, and proof_report.json without downloading a model or dataset.</p>
 </article>
 
 <article class="step" data-search-card
-  data-search-text="10–18 Check both interface boundaries explicitly Both validators exit successfully. These paths are outputs of the preceding proof command, not repository fixtures or guessed user paths. yolozu validate dataset reports/quickstart/proof/toy_dataset --split val2017 --strict yolozu validate predictions reports/quickstart/proof/known_predictions.json --strict">
+  data-search-text="10–18 Validate the dataset and predictions Both validators pass using the files created in the previous step. yolozu validate dataset reports/quickstart/proof/toy_dataset --split val2017 --strict yolozu validate predictions reports/quickstart/proof/known_predictions.json --strict">
   <div class="meta"><span>10–18 minutes</span></div>
-  <h3>Check both interface boundaries explicitly</h3>
+  <h3>Validate the dataset and predictions</h3>
   <pre><code>yolozu validate dataset reports/quickstart/proof/toy_dataset --split val2017 --strict
 yolozu validate predictions reports/quickstart/proof/known_predictions.json --strict</code></pre>
-  <p><strong>Expected:</strong> Both validators exit successfully. These paths are outputs of the preceding proof command, not repository fixtures or guessed user paths.</p>
+  <p><strong>Expected:</strong> Both validators pass using the files created in the previous step.</p>
 </article>
 
 <article class="step" data-search-card
-  data-search-text="18–23 Run real COCOeval with concise flags eval_coco.json has status ok, dry_run false, validation mode strict, repair disabled, and real COCO metrics. Evaluation is strict by default. yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 -o reports/quickstart/eval_coco.json">
+  data-search-text="18–23 Run COCO evaluation The command writes eval_coco.json with COCO metrics. Validation is strict by default. Inputs are not repaired. yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 -o reports/quickstart/eval_coco.json">
   <div class="meta"><span>18–23 minutes</span></div>
-  <h3>Run real COCOeval with concise flags</h3>
+  <h3>Run COCO evaluation</h3>
   <pre><code>yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 -o reports/quickstart/eval_coco.json</code></pre>
-  <p><strong>Expected:</strong> eval_coco.json has status ok, dry_run false, validation mode strict, repair disabled, and real COCO metrics. Evaluation is strict by default.</p>
+  <p><strong>Expected:</strong> The command writes eval_coco.json with COCO metrics. Validation is strict by default. Inputs are not repaired.</p>
 </article>
 
 <article class="step" data-search-card
-  data-search-text="23–27 Inspect the real report Confirm status ok, dry_run false, validation mode strict, repair disabled, the evaluated image/detection counts, and non-null COCO metrics. python -m json.tool reports/quickstart/eval_coco.json">
+  data-search-text="23–27 Read the report Confirm status ok, dry_run false, validation mode strict, repair disabled, the evaluated image/detection counts, and non-null COCO metrics. python -m json.tool reports/quickstart/eval_coco.json">
   <div class="meta"><span>23–27 minutes</span></div>
-  <h3>Inspect the real report</h3>
+  <h3>Read the report</h3>
   <pre><code>python -m json.tool reports/quickstart/eval_coco.json</code></pre>
   <p><strong>Expected:</strong> Confirm status ok, dry_run false, validation mode strict, repair disabled, the evaluated image/detection counts, and non-null COCO metrics.</p>
 </article>
@@ -125,14 +124,14 @@ yolozu validate predictions reports/quickstart/proof/known_predictions.json --st
     <a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/cpu_only_dod.md" target="_blank" rel="noopener noreferrer">CPU-only DoD</a>.
   </p>
   <aside class="callout" data-search-card
-    data-search-text="Core-install fallback (not real evaluation) yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 --dry-run -o reports/quickstart/eval_coco_dry_run.json Use this only when pycocotools is intentionally unavailable. It performs strict validation and conversion, writes dry_run true, and leaves all metrics null; do not present it as evaluation evidence.">
-    <h3>Core-install fallback (not real evaluation)</h3>
-    <p>Use this only when pycocotools is intentionally unavailable. It performs strict validation and conversion, writes dry_run true, and leaves all metrics null; do not present it as evaluation evidence.</p>
+    data-search-text="Without pycocotools yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 --dry-run -o reports/quickstart/eval_coco_dry_run.json A dry run checks and converts the inputs without computing metrics. The report records dry_run true and null metrics.">
+    <h3>Without pycocotools</h3>
+    <p>A dry run checks and converts the inputs without computing metrics. The report records dry_run true and null metrics.</p>
     <pre><code>yolozu eval-coco -d reports/quickstart/proof/toy_dataset -p reports/quickstart/proof/known_predictions.json -s val2017 --dry-run -o reports/quickstart/eval_coco_dry_run.json</code></pre>
   </aside>
 </section>
 <section class="section" aria-labelledby="python-api-title" data-search-card
-  data-search-text="Use the same strict lane from Python The stable yolozu.api surface returns typed results and machine-readable exceptions without launching a subprocess or changing the working directory. from pathlib import Path
+  data-search-text="Evaluate from Python The Python API returns typed results and exceptions. It does not launch a subprocess or change your working directory. from pathlib import Path
 
 from yolozu.api import evaluate_coco
 
@@ -144,8 +143,8 @@ result = evaluate_coco(
 )
 print(result.to_dict()[&quot;metrics&quot;])">
   <span class="eyebrow">Stable Python API</span>
-  <h2 id="python-api-title">Use the same strict lane from Python</h2>
-  <p>The stable yolozu.api surface returns typed results and machine-readable exceptions without launching a subprocess or changing the working directory.</p>
+  <h2 id="python-api-title">Evaluate from Python</h2>
+  <p>The Python API returns typed results and exceptions. It does not launch a subprocess or change your working directory.</p>
   <pre><code>from pathlib import Path
 
 from yolozu.api import evaluate_coco
@@ -169,7 +168,7 @@ print(result.to_dict()[&quot;metrics&quot;])</code></pre>
 <li>Run a CPU-only evaluation with the same dataset, split, and fixed protocol.</li>
 <li>Compare two wrapped prediction artifacts and their reports.</li>
 <li>Fill out docs/evaluation_protocol_template.md for the run.</li>
-<li>Choose stable evaluation, backend parity, or a Research lane from evidence—not from a missing feature assumption.</li></ol>
+<li>Choose the next workflow using its documented requirements and support level.</li></ol>
   <p class="source-note">Use
     <a href="https://github.com/ToppyMicroServices/YOLOZU/blob/main/docs/evaluation_protocol_template.md" target="_blank" rel="noopener noreferrer">the evaluation protocol template</a>
     before comparing artifacts.</p>

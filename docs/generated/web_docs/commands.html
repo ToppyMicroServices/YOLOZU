@@ -44,11 +44,10 @@
   <main id="main" class="container">
 
 <section class="hero" aria-labelledby="page-title">
-  <span class="eyebrow">Generated from tools/manifest.json</span>
+  <span class="eyebrow">Reference</span>
   <h1 id="page-title">Command reference</h1>
-  <p class="lead">153 manifest entries with declared maturity, inputs,
-  examples, implementation paths, and documentation links. The manifest remains
-  the source of truth.</p>
+  <p class="lead">Find a command, its inputs, and an example.
+  Entries are generated from <code>tools/manifest.json</code> and include support levels and source links.</p>
 
 <div class="search-shell" role="search">
   <label for="docs-search">Filter command IDs, summaries, flags, and examples</label>
@@ -60,15 +59,14 @@
 
 </section>
 <section class="section" aria-labelledby="commands-title">
-  <h2 id="commands-title">Manifested tools</h2>
+  <h2 id="commands-title">Commands</h2>
   <aside class="callout" data-search-card
     data-search-text="installed command repository checkout entrypoint yolozu yolozu-mcp tools scripts">
-    <h3>Installed commands and repository-only entrypoints</h3>
+    <h3>Package commands or source scripts?</h3>
     <p>Use <code>yolozu</code>, <code>yolozu-mcp</code>, and the documented
-    <code>yolozu.api</code> symbols from an installed package. Entries beginning
-    with <code>tools/</code> or <code>scripts/</code> are maintainer and
-    source-checkout commands unless their entry explicitly documents an installed
-    console command.</p>
+    <code>yolozu.api</code> symbols from the installed package.
+    Commands starting with <code>tools/</code> or <code>scripts/</code> need the source
+    checkout unless the entry gives an installed alternative.</p>
   </aside>
   <div class="tool-list">
 <details class="card" id="tool-activate-qualification-evidence" data-tool-id="activate_qualification_evidence"

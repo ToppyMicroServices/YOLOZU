@@ -11104,7 +11104,7 @@
       "outputs": [
         {
           "default": "docs/generated/web_docs",
-          "description": "Generated static web-docs bundle: HTML with JSON-LD, start.md, agents.md, llms.txt, capabilities.json, sitemap.xml, search/assets, and provenance.json with source hashes and a complete file inventory.",
+          "description": "Static documentation with responsive HTML, JSON-LD, start.md, agents.md, llms.txt, capabilities.json, sitemap.xml, shared search summaries, assets and provenance.json with source hashes and a complete file inventory.",
           "kind": "dir",
           "name": "web_docs_bundle"
         },

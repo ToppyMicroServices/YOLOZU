@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+from html import unescape
 import json
 import re
 import subprocess
@@ -149,11 +150,37 @@ class TestWebDocsGeneration(TestCase):
             commands,
         )
         self.assertIn(
-            "Installed commands and repository-only entrypoints",
+            "Package commands or source scripts?",
             commands,
         )
         self.assertIn("<code>yolozu-mcp</code>", commands)
         self.assertIn("<code>tools/</code>", commands)
+
+    def test_reader_paths_and_search_summaries_survive_regeneration(self) -> None:
+        overview = self._read("index.html")
+        self.assertNotIn("Open this lane", overview)
+        for action in ("Start evaluation", "Convert predictions",
+                       "Check runtime support", "Explore research features"):
+            self.assertIn(f">{action}</a>", overview)
+        guide = self._read("agents.html")
+        first = guide.index("First successful evaluation")
+        self.assertLess(first, guide.index("Check before connecting"))
+        self.assertLess(first, guide.index("These docs use source version"))
+        entries = json.loads(self._read("search-index.json"))
+        for item in entries:
+            if item["kind"] in {"page", "tutorial", "lane", "guide"}:
+                name = "index.html" if item["kind"] == "lane" else item["href"].split("#")[0]
+                if name in {"index.html", "start.html", "agents.html"}:
+                    visible = " ".join(unescape(self._read(name)).split())
+                    self.assertIn(item["summary"], visible)
+        self.assertIn("cannot measure model accuracy", self._read("start.html"))
+        self.assertIn("Backend support and skipped runs", self._read("examples.html"))
+
+    def test_long_commands_fit_narrow_cards(self) -> None:
+        css = self._read("assets/styles.css")
+        self.assertRegex(css, r"\.schema-list\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)")
+        self.assertRegex(css, r"details\.card\s*\{[^}]*min-width:\s*0;[^}]*overflow-wrap:\s*anywhere")
+        self.assertRegex(css, r"pre\s*\{[^}]*overflow:\s*auto;")
 
     def test_schema_browser_covers_every_checked_in_schema(self) -> None:
         schema_paths = sorted(
@@ -178,7 +205,7 @@ class TestWebDocsGeneration(TestCase):
             with self.subTest(lane=lane):
                 self.assertIn(f"lane-card lane-{lane}", index)
                 self.assertIn(f"badge-{lane}", index)
-        self.assertIn("Return to the stable artifact", index)
+        self.assertIn("Start the tutorial", index)
 
         examples = self._read("examples.html")
         self.assertIn("Stable baseline artifact", examples)
@@ -205,7 +232,7 @@ class TestWebDocsGeneration(TestCase):
         self.assertEqual(failures.count('class="badge badge-danger"'), 8)
         normalized_failures = " ".join(failures.split())
         self.assertIn(
-            "A skipped or unavailable lane is not a successful result",
+            "Skipped runs do not count as successful results",
             normalized_failures,
         )
 

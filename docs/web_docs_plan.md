@@ -5,6 +5,20 @@ remain the complete reference, while web docs guide users through shorter paths.
 
 Published surface: <https://www.toppymicros.com/yolozu/docs/>
 
+## Refreshing the published guides
+
+Keep the first local evaluation ahead of connection and version details.
+Edit page introductions and action labels in the generator. The tutorial,
+workflow summaries and glossary come from `docs/web_docs_content.json`.
+Use `docs/web_docs_assets/styles.css` to keep long commands inside their
+own scrollable panels on narrow screens.
+
+Regenerate with `python3 tools/generate_web_docs.py`. Check the result with
+`python3 tools/generate_web_docs.py --check --json`. Compare links, IDs,
+examples and schema paths against the previous export. Ship the complete
+bundle with the newly generated provenance and search index. An edit in
+the published HTML alone will disappear on the next refresh.
+
 ## Information Architecture
 
 | Section | Purpose | Source of truth |

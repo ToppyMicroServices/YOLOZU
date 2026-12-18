@@ -1,6 +1,6 @@
 # YOLOZU
 
-> Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities.
+> Use an agent to check prediction files and evaluate them against labeled data.
 
 A compact, optional documentation index for agents. It grants no permissions and does not guarantee search visibility, ranking, or tool selection.
 
@@ -46,6 +46,6 @@ Do not treat registered MCP tools as guaranteed execution. Runtime, dependency, 
 
 The packaged adaptive image service abstains until CNN license review, quality qualification, and activation are completed separately. It is not a ready-to-run hosted detector.
 
-The local OpenAI plugin is not a public ChatGPT directory listing. Provider authentication, hosting, and attachment handoff are separate deployment work.
+A local plugin requires a reviewed checkout. Directory publication, provider authentication, hosting and attachment handoff are separate deployment steps.
 
 docs_version identifies the source checkout, not the installed package or latest PyPI release. Source URLs follow a mutable branch; check source_sha256 and provenance.json for this build. Inspect the installed CLI and MCP schemas before invoking tools.

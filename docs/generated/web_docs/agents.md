@@ -1,8 +1,13 @@
 # Use YOLOZU with an LLM or agent
 
-Use YOLOZU when you need to validate existing vision predictions, evaluate them against labels, or inspect bounded local MCP capabilities.
+Use an agent to check prediction files and evaluate them against labeled data.
 
-Source docs version: 4.12.0. docs_version identifies the source checkout, not the installed package or latest PyPI release. Source URLs follow a mutable branch; check source_sha256 and provenance.json for this build. Inspect the installed CLI and MCP schemas before invoking tools.
+## First successful evaluation
+
+The CPU tutorial creates sample inputs, validates them, and runs COCOeval. Installation needs network access. The example needs no model or dataset download.
+
+- [30-minute tutorial](https://www.toppymicros.com/yolozu/docs/start.html)
+- [Tutorial Markdown](https://www.toppymicros.com/yolozu/docs/start.md)
 
 ## When to use YOLOZU
 
@@ -10,19 +15,14 @@ Source docs version: 4.12.0. docs_version identifies the source checkout, not th
 - Evaluate existing detections against a labeled dataset with a fixed protocol and inspect the resulting evidence.
 - Integrate the typed Python API or discover local MCP tools and their input schemas before invoking them.
 
-## Limits and when not to use it
+## Check before connecting
+
+Check the installed CLI and MCP schemas before running commands. The installed package may differ from these docs.
 
 - Do not infer model quality from a synthetic proof or a successful dry run. Real COCO metrics require the coco extra and labeled inputs.
 - Do not treat registered MCP tools as guaranteed execution. Runtime, dependency, data, and permission requirements still apply.
 - The packaged adaptive image service abstains until CNN license review, quality qualification, and activation are completed separately. It is not a ready-to-run hosted detector.
-- The local OpenAI plugin is not a public ChatGPT directory listing. Provider authentication, hosting, and attachment handoff are separate deployment work.
-
-## First successful evaluation
-
-Start with the self-contained CPU evaluation tutorial. It creates its own inputs before strict validation and real COCOeval. Installation needs package network access; the subsequent toy workflow needs no model or dataset download.
-
-- [30-minute tutorial](https://www.toppymicros.com/yolozu/docs/start.html)
-- [Tutorial Markdown](https://www.toppymicros.com/yolozu/docs/start.md)
+- A local plugin requires a reviewed checkout. Directory publication, provider authentication, hosting and attachment handoff are separate deployment steps.
 
 ## Inspect before connecting an MCP client
 
@@ -54,7 +54,7 @@ Use the full surface only when the broader tools are intended. The image-service
 
 - [Workflow source](https://raw.githubusercontent.com/ToppyMicroServices/YOLOZU/main/docs/image_service_mcp.md)
 
-## Starter prompts and expected boundaries
+## Starting prompts
 
 Prompt: Validate my existing detection predictions strictly with YOLOZU; report errors without repairing the input.
 
@@ -73,6 +73,8 @@ Prompt: Use YOLOZU to select the best CNN and guarantee its accuracy on my image
 Expected: Explain that this guarantee is unavailable and that the default adaptive service abstains. Do not activate a model or fabricate a quality result.
 
 ## Machine-readable references
+
+These docs use source version 4.12.0. docs_version identifies the source checkout, not the installed package or latest PyPI release. Source URLs follow a mutable branch; check source_sha256 and provenance.json for this build. Inspect the installed CLI and MCP schemas before invoking tools.
 
 - [Capability catalog](https://www.toppymicros.com/yolozu/docs/capabilities.json)
 - [LLM index](https://www.toppymicros.com/yolozu/docs/llms.txt)
