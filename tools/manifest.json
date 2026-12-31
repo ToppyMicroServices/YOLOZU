@@ -23360,5 +23360,24 @@
         "import"
       ]
     }
-  ]
+  ],
+  "workflows": {
+    "gcp_gemini_oidc": {
+      "docs": [
+        "docs/ci_dependency_tiers.md"
+      ],
+      "environment": "gcp-gemini-oidc",
+      "environment_variables": [
+        "GEMINI_WIF_PROVIDER",
+        "GEMINI_PROJECT_ID",
+        "GEMINI_MODEL",
+        "GEMINI_LOCATION"
+      ],
+      "path": ".github/workflows/gcp-gemini-oidc.yml",
+      "requires_protected_default_branch": true,
+      "runner": "ubuntu-24.04",
+      "success_marker": "GEMINI_OIDC_OK",
+      "trigger": "workflow_dispatch"
+    }
+  }
 }
