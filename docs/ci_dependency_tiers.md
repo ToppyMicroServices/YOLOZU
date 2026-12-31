@@ -88,6 +88,28 @@ skipped. The workflow regression job always supplies the bundle.
 - Purpose: publish-time packaging confidence, including macOS wheel build validation before the Ubuntu publish job.
 - Workflows: `publish.yml`, `container.yml`, `manual_doi.yml`, `announce_release.yml`.
 
+## Gemini OIDC smoke test
+
+The manually dispatched [Gemini OIDC smoke test](../.github/workflows/gcp-gemini-oidc.yml)
+uses Google Cloud Workload Identity Federation from the protected `main` branch.
+The repository needs a Google Cloud identity provider and Vertex AI inference
+permissions for its GitHub Actions identity.
+
+In the `gcp-gemini-oidc` GitHub Actions environment, allow deployments from `main`
+and set these environment variables.
+
+| Variable | Value |
+| --- | --- |
+| `GEMINI_WIF_PROVIDER` | Full Google Cloud workload identity provider resource name |
+| `GEMINI_PROJECT_ID` | Google Cloud project ID |
+| `GEMINI_MODEL` | Vertex AI Gemini model ID |
+| `GEMINI_LOCATION` | Google Cloud location, such as `global` |
+
+In GitHub Actions, open **Gemini OIDC smoke test**, select **Run workflow** for
+`main`, and start the run once. The `probe` job sends one synthetic prompt to
+Vertex AI. Its **Verify one synthetic Gemini response** step prints
+`GEMINI_OIDC_OK` after receiving a complete response.
+
 ## Why this split
 
 - `core` catches packaging/runtime breakages cheaply.

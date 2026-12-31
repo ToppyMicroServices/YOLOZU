@@ -38,7 +38,7 @@
     {
       "description": "Command inputs, examples, side effects, dependencies, and maturity.",
       "id": "cli_manifest",
-      "source_sha256": "196bece29b8bb18f2854fe9e461bbd38678df4766875907518bb7fbc7317de47",
+      "source_sha256": "ac593d1df721286f76f4c35fac2d046632c1d0b870a0afbbaf07c5259887441d",
       "title": "CLI tool manifest",
       "url": "https://raw.githubusercontent.com/ToppyMicroServices/YOLOZU/main/tools/manifest.json"
     },
